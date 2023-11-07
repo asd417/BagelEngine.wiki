@@ -17,7 +17,7 @@ Along with that I need to be able to dynamically reassign images in descriptors 
 
 Currently image loading happens before the render loop
 ```
-		//For now we will only use one descriptorset and render only 1 image
+		//Load in the two images I want to use for the scene
 		std::unique_ptr<BGLTexture> texture1 = createTextureImage("../textures/texture.ktx");
 		std::unique_ptr<BGLTexture> texture2 = createTextureImage("../textures/c_rocketlauncher.ktx");
 
