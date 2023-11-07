@@ -41,3 +41,7 @@ I think I can use ``vkUpdateDescriptorSets`` which can take in ``VkCopyDescripto
 I should also be mindful that I eventually want to implement ECS. It should be intuitive since I can link up one component to one rendering system. For example, a 'light component' would add the entity's location data to the ```GlobalUBO```
 
 Another feature I want is Binary Space Partitioning since I'm familiar with the concept as I have extensive experience with level creation for Valve games such as Team Fortress 2 and Portal 2. This however implies that a scene would need its own compile step to calculate visibilities like what ``vvis.exe`` does.
+
+From a quick read on wikipedia, BSP aims to solve vertex sorting problem that arises when using `painter's algorithm.` But Vulkan is capable of rendering objects in correct order(except ones with transparency in some edge cases). So rather than using it to draw, I want to use that as a optimization techique so I can calculate what is visible rapidly and then fill in `GlobalUBO` accordingly.
+
+I can already see some possible edge cases and rendering bugs that can happen with this method however: If a light is outside the potentially visible leaf, and is shining the light on an object that is visible, the object will stop receiving that light when it should. A workaround would be to travel one more layer of the tree and only load in lights from those. 
