@@ -64,3 +64,5 @@ In order to implement this, I should first split the setlayout into globalset an
 
 For now the point_light_render_system will not need these changes as it only needs UBO to know where to draw the light glow effect
 
+
+When implementing the above problem I ran into a problem where only the GlobalUBO descriptorset for frame buffer 0 is being bound. Turns out ``vkAllocateDescriptorSets`` failed because I was binding more descriptor set in the pool but the ``maxSets`` was set to only 2 for double buffering with single descriptor set.
