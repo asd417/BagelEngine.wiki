@@ -46,3 +46,5 @@ Another feature I want is Binary Space Partitioning since I'm familiar with the 
 From a quick read on wikipedia, BSP aims to solve vertex sorting problem that arises when using `painter's algorithm.` But Vulkan is capable of rendering objects in correct order(except ones with transparency in some edge cases). So rather than using it to draw, I want to use that as a optimization techique so I can calculate what is visible rapidly and then fill in `GlobalUBO` accordingly.
 
 I can already see some possible edge cases and rendering bugs that can happen with this method however: If a light is outside the potentially visible leaf, and is shining the light on an object that is visible, the object will stop receiving that light when it should. A workaround would be to travel one more layer of the tree and only load in lights from those. 
+
+I was adviced that when swapping out textures I should create allocate multiple descriptorsets and swap them out by binding different ones based on need with ``vkCmdBindDescriptorSets``
