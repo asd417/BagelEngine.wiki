@@ -47,4 +47,4 @@ From a quick read on wikipedia, BSP aims to solve vertex sorting problem that ar
 
 I can already see some possible edge cases and rendering bugs that can happen with this method however: If a light is outside the potentially visible leaf, and is shining the light on an object that is visible, the object will stop receiving that light when it should. A workaround would be to travel one more layer of the tree and only load in lights from those. 
 
-I was adviced that when swapping out textures I should create allocate multiple descriptorsets and swap them out by binding different ones based on need with ``vkCmdBindDescriptorSets``
+I was adviced that when swapping out textures I should create allocate multiple descriptorsets and swap them out by binding different ones based on need with ``vkCmdBindDescriptorSets`` Also learned that usually how rendering a single game object goes is to load in one model, bind descriptorsets for that model, render and repeat.
