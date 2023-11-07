@@ -11,3 +11,6 @@ The Engine itself can support `MAX_IMAGE_COUNT` number of textures to be passed 
 
 Right now I can load ktx textures using `BGLTexture` class.
 All images are passed through as an array of images and each vertices access textures for models through index, passed in vertex push data
+
+I need to come up with an abstraction that brings together the textures and models in one place
+Along with that I need to be able to dynamically reassign images in descriptors with the images.
