@@ -12,5 +12,25 @@ The Engine itself can support `MAX_IMAGE_COUNT` number of textures to be passed 
 Right now I can load ktx textures using `BGLTexture` class.
 All images are passed through as an array of images and each vertices access textures for models through index, passed in vertex push data
 
-I need to come up with an abstraction that brings together the textures and models in one place
+I need to come up with an abstraction that brings together the textures and models in one place.
 Along with that I need to be able to dynamically reassign images in descriptors with the images.
+
+Currently image loading happens before the render loop
+```
+		//For now we will only use one descriptorset and render only 1 image
+		std::unique_ptr<BGLTexture> texture1 = createTextureImage("../textures/texture.ktx");
+		std::unique_ptr<BGLTexture> texture2 = createTextureImage("../textures/c_rocketlauncher.ktx");
+
+		VkDescriptorImageInfo imageInfo1 = texture1->getDescriptorImageInfo();
+		VkDescriptorImageInfo imageInfo2 = texture2->getDescriptorImageInfo();
+		std::array<VkDescriptorImageInfo, 2> imageInfos = { imageInfo1, imageInfo2 };
+
+		std::vector<VkDescriptorSet> globalDescriptorSets(BGLSwapChain::MAX_FRAMES_IN_FLIGHT);
+		for (int i = 0; i < globalDescriptorSets.size(); i++) {
+			std::cout << "Looping descriptor sets. Index: " << i << "\n";
+			
+			VkDescriptorBufferInfo bufferInfo = uboBuffers[i]->descriptorInfo();
+			BGLDescriptorWriter(*globalSetLayout, *globalPool)
+				.writeBuffer(0, &bufferInfo)
+				.writeImages(1, imageInfos.data(), imageInfos.size())
+				.build(globalDescriptorSets[i]);```
