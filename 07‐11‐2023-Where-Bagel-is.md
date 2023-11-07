@@ -8,3 +8,6 @@ It has two rendering systems:
   * Renders a 2d billboard sprite at the positions of the lights to simulate light glows
 
 The Engine itself can support `MAX_IMAGE_COUNT` number of textures to be passed into `VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER` descriptor
+
+Right now I can load ktx textures using `BGLTexture` class.
+Materials for models are accessed through index, passed in vertex push data: All images are passed through as an array of images and 
