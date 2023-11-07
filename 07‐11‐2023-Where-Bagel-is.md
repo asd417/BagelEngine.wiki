@@ -48,3 +48,13 @@ From a quick read on wikipedia, BSP aims to solve vertex sorting problem that ar
 I can already see some possible edge cases and rendering bugs that can happen with this method however: If a light is outside the potentially visible leaf, and is shining the light on an object that is visible, the object will stop receiving that light when it should. A workaround would be to travel one more layer of the tree and only load in lights from those. 
 
 I was adviced that when swapping out textures I should create allocate multiple descriptorsets and swap them out by binding different ones based on need with ``vkCmdBindDescriptorSets`` Also learned that rendering a single game object is done by loading in one model, bind descriptorsets for that model, render and repeat. Each model has submeshes with different materials and each submeshes have one descriptorSet. ``vkAllocateDescriptorSets`` saves the allocated descriptorSet and each model should therefore hold vector of these.
+
+
+Advice I got from a member in Vulkan Game Engine Dev discord: 
+```
+for anything that can change from frame to frame you MUST have separate descriptor sets for each frame, as well as separate buffers (e.g global ubo) and textures
+for anything that doesn't changes every frame like static textures you only need 1 such descriptor and 1 such texture
+about descriptor pool - unless you are on mobile you can set it's numbers to some huge values and be happy with this
+why? because ever huge descriptor pools aren't used unless needed
+on some vendor (nvidia specifically) descriptor pool is basically no-op wrapper, because their gpu don't care if your pool is exhaused, it still won't give you an error 
+on mobile - descriptor pool chain will work i guess```
