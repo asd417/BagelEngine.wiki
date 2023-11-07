@@ -62,3 +62,5 @@ on mobile - descriptor pool chain will work i guess
 
 In order to implement this, I should first split the setlayout into globalset and modelset. Currently the globalSetLayout includes 2 VkDescriptorSetLayoutBinding: UBO at index 0 and image descriptor at index 1. I want to bind and allocate model-specific descriptorset on model load and bind that with vkCmdBindDescriptorSets with firstSet set to 1. This also means that I need to fix the constructor of each rendering system to take in the two descriptorSetLayouts so that I can set [VkPipelineLayoutCreateInfo](https://registry.khronos.org/vulkan/specs/1.3-extensions/man/html/VkPipelineLayoutCreateInfo.html)::setLayoutCount to match
 
+For now the point_light_render_system will not need these changes as it only needs UBO to know where to draw the light glow effect
+
