@@ -58,3 +58,6 @@ about descriptor pool - unless you are on mobile you can set it's numbers to som
 why? because ever huge descriptor pools aren't used unless needed
 on some vendor (nvidia specifically) descriptor pool is basically no-op wrapper, because their gpu don't care if your pool is exhaused, it still won't give you an error 
 on mobile - descriptor pool chain will work i guess```
+
+In order to implement this, I should first split the setlayout into globalset and modelset. Currently the globalSetLayout includes 2 VkDescriptorSetLayoutBinding: UBO at index 0 and image descriptor at index 1. I want to bind and allocate model-specific descriptorset on model load and bind that with vkCmdBindDescriptorSets with firstSet set to 1.
+
