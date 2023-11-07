@@ -40,4 +40,4 @@ I think I can use ``vkUpdateDescriptorSets`` which can take in ``VkCopyDescripto
 
 I should also be mindful that I eventually want to implement ECS. It should be intuitive since I can link up one component to one rendering system. For example, a 'light component' would add the entity's location data to the ```GlobalUBO```
 
-Another feature I want is Binary Space Partitioning. 
+Another feature I want is Binary Space Partitioning since I'm familiar with the concept as I have extensive experience with level creation for Valve games such as Team Fortress 2 and Portal 2. This however implies that a scene would need its own compile step to calculate visibilities like what ``vvis.exe`` does.
