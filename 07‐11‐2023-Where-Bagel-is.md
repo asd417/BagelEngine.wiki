@@ -34,3 +34,5 @@ Currently image loading happens before the render loop
 				.writeBuffer(0, &bufferInfo)
 				.writeImages(1, imageInfos.data(), imageInfos.size())
 				.build(globalDescriptorSets[i]);```
+
+I think I can use ``vkUpdateDescriptorSets`` which can take in ``VkCopyDescriptorSet`` to perform copying descriptor set but I'm not sure how expensive this command. I should probably only call this whenever there is a need to change the images I'm sending
