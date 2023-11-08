@@ -101,4 +101,10 @@ void SimpleRenderSystem::renderGameObjects(FrameInfo& frameInfo)
 }
 ```
 
-However since camera uses ``viewerObject`` to control its movement, BGLGameObject classes needs ``createDefaultTransform()`` to initialize its default position.
+However since camera uses ``viewerObject`` to control its movement, BGLGameObject classes needs ``createDefaultTransform()`` to initialize its default position which initializes a default ``TransformComponent`` and appends to ``transforms``.
+
+For now we'll use the viewerObjects's transform at 0 index to control camera. 
+```
+camera.setViewYXZ(viewerObject.transforms[0].translation, viewerObject.transforms[0].rotation);
+```
+Later, I should be able to swap the position of the camera to other indices.
