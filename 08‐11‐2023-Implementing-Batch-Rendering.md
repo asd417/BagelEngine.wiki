@@ -116,3 +116,5 @@ Result:
 
 
 While it is obvious that this is more performant than binding multiple descriptor sets, vertex buffer, and index buffer that all has same info, I should preferably do a proper benchmark to compare the exact difference. Might do that once there are significantly more features implemented.
+
+Now that's implemented, I'm looking into more advanced lighting using an [OpenGL Guide](https://learnopengl.com/Advanced-Lighting/Gamma-Correction) and prepare to move rendering into PBR
