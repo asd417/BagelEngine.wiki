@@ -53,5 +53,50 @@ Basically a model class can hold multiple transform and the simple_render_system
 BGLModel now has:
 ```
 std::vector<TransformComponent> transforms{};
-uint32_t transformCount = 1;
+```
+and the function above now looks like this:
+```
+void SimpleRenderSystem::renderGameObjects(FrameInfo& frameInfo)
+{
+	bglPipeline->bind(frameInfo.commandBuffer);
+	//uint32_t ints[1] = {static_cast<uint32_t>(sizeof(frameInfo.globalDescriptorSets[1])) };
+	vkCmdBindDescriptorSets(
+		frameInfo.commandBuffer,
+		VK_PIPELINE_BIND_POINT_GRAPHICS,
+		pipelineLayout,
+		0, //first set
+		1, //descriptorSet Count 
+		&frameInfo.globalDescriptorSets,
+		0, nullptr);
+	
+	for (auto& kv : frameInfo.gameObjects) {
+		auto& obj = kv.second;
+		if (obj.model == nullptr) continue;
+
+		auto objTextureDescriptor = obj.model->getTextureDescriptorSet();
+		std::array<VkDescriptorSet, 1> descriptors = { objTextureDescriptor };
+		obj.model->bind(frameInfo.commandBuffer);
+		vkCmdBindDescriptorSets(
+			frameInfo.commandBuffer,
+			VK_PIPELINE_BIND_POINT_GRAPHICS,
+			pipelineLayout,
+			1, //first set
+			descriptors.size(), //descriptorSet Count 
+			descriptors.data(),
+			0, nullptr);
+		for (int i = 0; i < obj.transforms.size(); i++) {
+			SimplePushConstantData push{};
+			push.modelMatrix = obj.transforms[i].mat4();
+			push.normalMatrix = obj.transforms[i].normalMatrix();
+			vkCmdPushConstants(
+				frameInfo.commandBuffer,
+				pipelineLayout,
+				VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
+				0,
+				sizeof(SimplePushConstantData),
+				&push);
+			obj.model->draw(frameInfo.commandBuffer);
+		}
+	}
+}
 ```
