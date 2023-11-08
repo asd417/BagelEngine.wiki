@@ -110,3 +110,6 @@ camera.setViewYXZ(viewerObject.transforms[0].translation, viewerObject.transform
 Later, I should be able to swap the position of the camera to other indices.
 
 This one change managed to break so many things across the engine. Most of them will get temporary fix of using index 0 
+
+Result:
+![batchrendering](https://github.com/asd417/BagelEngine/assets/33945246/27363b05-44bb-44af-8ca2-add76c1b7ce1)
