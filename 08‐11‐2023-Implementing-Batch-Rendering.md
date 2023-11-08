@@ -100,3 +100,5 @@ void SimpleRenderSystem::renderGameObjects(FrameInfo& frameInfo)
 	}
 }
 ```
+
+However since camera uses ``viewerObject`` to control its movement, BGLGameObject classes needs ``createDefaultTransform()`` to initialize its default position.
