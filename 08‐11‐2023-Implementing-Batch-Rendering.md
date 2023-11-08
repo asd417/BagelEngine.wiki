@@ -1,3 +1,51 @@
 Implementing Separate descriptor set for model only was successful. Now loading model allocates its own descriptor set and those individual descriptor sets are bound right before the model is drawn.
 
 This gives me an idea how to do batch rendering: Have a single model instance include multiple pushconstants and bind individually before sending draw command. This means that there is no reason to bind different descriptor sets for each drawn model.
+
+This is the function that draws each model
+```
+void SimpleRenderSystem::renderGameObjects(FrameInfo& frameInfo)
+{
+	bglPipeline->bind(frameInfo.commandBuffer);
+	//uint32_t ints[1] = {static_cast<uint32_t>(sizeof(frameInfo.globalDescriptorSets[1])) };
+	vkCmdBindDescriptorSets(
+		frameInfo.commandBuffer,
+		VK_PIPELINE_BIND_POINT_GRAPHICS,
+		pipelineLayout,
+		0, //first set
+		1, //descriptorSet Count 
+		&frameInfo.globalDescriptorSets,
+		0, nullptr);
+	
+	for (auto& kv : frameInfo.gameObjects) {
+		auto& obj = kv.second;
+		if (obj.model == nullptr) continue;
+		SimplePushConstantData push{};
+		push.modelMatrix = obj.transform.mat4();
+		push.normalMatrix = obj.transform.normalMatrix();
+
+		auto objTextureDescriptor = obj.model->getTextureDescriptorSet();
+		std::array<VkDescriptorSet, 1> descriptors = { objTextureDescriptor };
+		vkCmdBindDescriptorSets(
+			frameInfo.commandBuffer,
+			VK_PIPELINE_BIND_POINT_GRAPHICS,
+			pipelineLayout,
+			1, //first set
+			descriptors.size(), //descriptorSet Count 
+			descriptors.data(),
+			0, nullptr);
+
+		vkCmdPushConstants(
+			frameInfo.commandBuffer,
+			pipelineLayout,
+			VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
+			0,
+			sizeof(SimplePushConstantData),
+			&push);
+		obj.model->bind(frameInfo.commandBuffer);
+		obj.model->draw(frameInfo.commandBuffer);
+	}
+}
+```
+``obj.model->bind(frameInfo.commandBuffer);`` binds the vertex buffer and index buffer. This means that for batch rendering this section can be skipped.
+Basically a model class can hold multiple transform and the simple_render_system will loop over them to create multiple push constants to draw model while only binding descriptorSet, vertex buffer, and index buffer only once.
