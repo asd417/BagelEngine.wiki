@@ -113,3 +113,6 @@ This one change managed to break so many things across the engine. Most of them 
 
 Result:
 ![batchrendering](https://github.com/asd417/BagelEngine/assets/33945246/27363b05-44bb-44af-8ca2-add76c1b7ce1)
+
+
+While it is obvious that this is more performant than binding multiple descriptor sets, vertex buffer, and index buffer that all has same info, I should preferably do a proper benchmark to compare the exact difference. Might do that once there are significantly more features implemented.
