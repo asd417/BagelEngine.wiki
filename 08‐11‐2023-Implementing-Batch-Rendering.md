@@ -108,3 +108,5 @@ For now we'll use the viewerObjects's transform at 0 index to control camera.
 camera.setViewYXZ(viewerObject.transforms[0].translation, viewerObject.transforms[0].rotation);
 ```
 Later, I should be able to swap the position of the camera to other indices.
+
+This one change managed to break so many things across the engine. Most of them will get temporary fix of using index 0 
