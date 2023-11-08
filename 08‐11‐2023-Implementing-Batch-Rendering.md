@@ -1,0 +1,3 @@
+Implementing Separate descriptor set for model only was successful. Now loading model allocates its own descriptor set and those individual descriptor sets are bound right before the model is drawn.
+
+This gives me an idea how to do batch rendering: Have a single model instance include multiple pushconstants and bind individually before sending draw command. This means that there is no reason to bind different descriptor sets for each drawn model.
