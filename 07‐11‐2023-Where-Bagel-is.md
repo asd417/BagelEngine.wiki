@@ -7,6 +7,8 @@ It has two rendering systems:
 * Point Light System
   * Renders a 2d billboard sprite at the positions of the lights to simulate light glows
 
+![texture2](https://github.com/asd417/BagelEngine/assets/33945246/6da44a35-18c8-4c95-a2b0-b67e6e4fcd0d)
+
 Bagel is based on [this vulkan engine series]( https://www.youtube.com/watch?v=Y9U9IE0gVHA&list=PL8327DO66nu9qYVKLDmdLW_84-yE4auCR&ab_channel=BrendanGalea ) but the channel seems to have stopped releasing tutorials after Alpha Blending and Transparency tutorial. I have then implemented texture loading using this [repo](https://github.com/KhronosGroup/Vulkan-Samples/blob/main/samples/api/texture_loading/texture_loading.cpp). This is where I learned about the ktx texture format.
 The Engine itself can support `MAX_IMAGE_COUNT` number of textures to be passed into `VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER` descriptor
 
