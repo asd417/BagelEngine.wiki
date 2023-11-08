@@ -49,3 +49,9 @@ void SimpleRenderSystem::renderGameObjects(FrameInfo& frameInfo)
 ```
 ``obj.model->bind(frameInfo.commandBuffer);`` binds the vertex buffer and index buffer. This means that for batch rendering this section can be skipped.
 Basically a model class can hold multiple transform and the simple_render_system will loop over them to create multiple push constants to draw model while only binding descriptorSet, vertex buffer, and index buffer only once.
+
+BGLModel now has:
+```
+std::vector<TransformComponent> transforms{};
+uint32_t transformCount = 1;
+```
