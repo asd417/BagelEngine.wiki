@@ -111,6 +111,7 @@ Trying to create 11 separate ``ModelDescriptionComponent``s caused crash due to 
 
 It didnt take long to find the source of this bug.
 It was the issue with ```ModelDescriptionComponent``` since it is adding all the previously loaded verex data to the next model-loading
+
 ![vertexcount](https://github.com/asd417/BagelEngine/assets/33945246/79d833c5-6dd5-41d0-a07a-51e882307915)
 
 It crashs when I try to create 20 ``ModelDescriptionComponent`` because the poolsize is that small
