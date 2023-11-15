@@ -113,4 +113,6 @@ It didnt take long to find the source of this bug.
 It was the issue with ```ModelDescriptionComponent``` since it is adding all the previously loaded verex data to the next model-loading
 ![vertexcount](https://github.com/asd417/BagelEngine/assets/33945246/79d833c5-6dd5-41d0-a07a-51e882307915)
 
-It crashs when I try to create 110 ``ModelDescriptionComponent`` with the model which shouldn't be too much to be honest.
+It crashs when I try to create 20 ``ModelDescriptionComponent`` with the model which shouldn't be too much to be honest.
+![rocketlauncher_info](https://github.com/asd417/BagelEngine/assets/33945246/08ce56d6-81f4-4753-b5fc-5b2733f1505c)
+I think it's perfectly reasonable for games to load 20 different models with around 4000 vertices so clearly there is much work needed.
