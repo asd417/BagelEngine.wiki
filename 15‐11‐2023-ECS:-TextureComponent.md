@@ -20,7 +20,8 @@ struct TextureComponent {
 
 This component is built by ``TextureComponentBuilder`` defined as follows
 
-```class TextureComponentBuilder
+```
+class TextureComponentBuilder
 {
 public:
 	TextureComponentBuilder(
