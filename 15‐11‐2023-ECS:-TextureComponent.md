@@ -108,3 +108,7 @@ Rendering 6000 rocket launchers from Team Fortress 2:
 Pretty straight forward benchmark result because there is no opmization trick implemented at all. There is no lod system or mipmap. But thanks to storing transform information in vector, I can save up plenty of memory. 
 
 Trying to create 11 separate ``ModelDescriptionComponent``s caused crash due to failure to allocate vertex buffer. This should be easy to fix since at the moment the model loading does not load index buffer meaning that loading each model is about 8 times more expensive, since the model has clean topology so that each vertex is part of 4 quads or 8 triangles. Also there seems to be a bug causing bigger buffer allocation then required since each creation of single ModelDescriptionComponent is causing device to allocate increasing amount of memory.
+
+Specifically, an issue with model loading process since it is adding all the previously loaded verex data to the next model-loading
+![vertexcount](https://github.com/asd417/BagelEngine/assets/33945246/79d833c5-6dd5-41d0-a07a-51e882307915)
+
