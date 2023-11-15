@@ -60,3 +60,25 @@ private:
 	BGLDescriptorSetLayout& modelSetLayout;
 };
 ```
+
+Example of creating entity with model and texture:
+```
+for (auto i = 0u; i < 2u; ++i) {
+	const auto entity = registry.create();
+	registry.emplace<bagel::TransformComponent>(entity, 2.0f*i, 2.0f * i, 2.0f * i);
+	registry.emplace<bagel::ModelDescriptionComponent>(entity, bglDevice);
+	registry.emplace<bagel::TextureComponent>(entity, bglDevice);
+}
+auto view = registry.view<ModelDescriptionComponent, TextureComponent>();
+for (auto [entity, modelDescComp, textureComponent] : view.each()) {
+	auto& mdc = view.get<ModelDescriptionComponent>(entity);
+	auto& tc = view.get<TextureComponent>(entity);
+	auto modelBuilder = new ModelDescriptionComponentBuilder(bglDevice, mdc);
+	modelBuilder->buildComponent("../models/rocketlauncher.obj");
+	delete modelBuilder;
+
+	auto textureBuilder = new TextureComponentBuilder(bglDevice, tc, *globalPool, *modelSetLayout);
+	textureBuilder->loadImageAsTexture("../materials/models/c_rocketlauncher.ktx");
+	delete textureBuilder;
+}
+```
