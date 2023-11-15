@@ -63,22 +63,48 @@ private:
 
 Example of creating entity with model and texture:
 ```
-for (auto i = 0u; i < 2u; ++i) {
-	const auto entity = registry.create();
-	registry.emplace<bagel::TransformComponent>(entity, 2.0f*i, 2.0f * i, 2.0f * i);
-	registry.emplace<bagel::ModelDescriptionComponent>(entity, bglDevice);
-	registry.emplace<bagel::TextureComponent>(entity, bglDevice);
-}
-auto view = registry.view<ModelDescriptionComponent, TextureComponent>();
-for (auto [entity, modelDescComp, textureComponent] : view.each()) {
-	auto& mdc = view.get<ModelDescriptionComponent>(entity);
-	auto& tc = view.get<TextureComponent>(entity);
-	auto modelBuilder = new ModelDescriptionComponentBuilder(bglDevice, mdc);
-	modelBuilder->buildComponent("../models/rocketlauncher.obj");
-	delete modelBuilder;
+void FirstApp::loadECSObjects() {
+	auto modelBuilder = new ModelDescriptionComponentBuilder(bglDevice);
+	auto textureBuilder = new TextureComponentBuilder(bglDevice, *globalPool, *modelSetLayout);
+	for (auto i = 1u; i < 3u; ++i) {
+		const auto entity = registry.create();
+		auto& tfc = registry.emplace<bagel::TransformComponent>(entity, 2.0f*i, 2.0f * i, 2.0f * i);
+		
+		for (auto ii = 1u; ii < 3000u; ++ii) {
+			tfc.addTransform({ 2.0f * i, 2.0f * i - 1.0f * ii, 2.0f * i });
+		}
 
-	auto textureBuilder = new TextureComponentBuilder(bglDevice, tc, *globalPool, *modelSetLayout);
-	textureBuilder->loadImageAsTexture("../materials/models/c_rocketlauncher.ktx");
+		auto& mdc = registry.emplace<bagel::ModelDescriptionComponent>(entity, bglDevice);
+		auto& tc = registry.emplace<bagel::TextureComponent>(entity, bglDevice);
+
+		modelBuilder->setBuildTarget(&mdc);
+		modelBuilder->buildComponent("../models/rocketlauncher.obj");
+
+		textureBuilder->setBuildTarget(&tc);
+		textureBuilder->buildComponent("../materials/models/c_rocketlauncher.ktx");
+	}
+	delete modelBuilder;
 	delete textureBuilder;
-}
 ```
+
+Here are some benchmarks:
+
+Rendering 6 rocket launchers from Team Fortress 2:
+
+![Rendering 6 rocket launchers from tf2](https://github.com/asd417/BagelEngine/assets/33945246/ea96393f-c90f-4f19-b545-0f9866d18276)
+
+Rendering 60 rocket launchers from Team Fortress 2:
+
+![Rendering 60 rocket launchers from tf2](https://github.com/asd417/BagelEngine/assets/33945246/37016ed2-ed88-46f5-9f02-cccd998dfd61)
+
+Rendering 600 rocket launchers from Team Fortress 2:
+
+![Rendering 600 rocket launchers from tf2](https://github.com/asd417/BagelEngine/assets/33945246/077701c7-08a7-4a59-a37b-b457bb491484)
+
+Rendering 6000 rocket launchers from Team Fortress 2:
+
+![Rendering 6000 rocket launchers from tf2](https://github.com/asd417/BagelEngine/assets/33945246/2b818917-e38c-4f79-af65-bf9ded78c548)
+
+Pretty straight forward benchmark result because there is no opmization trick implemented at all. There is no lod system or mipmap. But thanks to storing transform information in vector, I can save up plenty of memory. 
+
+Trying to create 11 separate ``ModelDescriptionComponent``s caused crash due to failure to allocate vertex buffer. This should be easy to fix since at the moment the model loading does not load index buffer meaning that loading each model is about 8 times more expensive, since the model has clean topology so that each vertex is part of 4 quads or 8 triangles. Also there seems to be a bug causing bigger buffer allocation then required since each creation of single ModelDescriptionComponent is causing device to allocate increasing amount of memory.
