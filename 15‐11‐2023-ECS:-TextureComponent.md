@@ -109,6 +109,8 @@ Pretty straight forward benchmark result because there is no opmization trick im
 
 Trying to create 11 separate ``ModelDescriptionComponent``s caused crash due to failure to allocate vertex buffer. This should be easy to fix since at the moment the model loading does not load index buffer meaning that loading each model is about 8 times more expensive, since the model has clean topology so that each vertex is part of 4 quads or 8 triangles. Also there seems to be a bug causing bigger buffer allocation then required since each creation of single ModelDescriptionComponent is causing device to allocate increasing amount of memory.
 
-Specifically, an issue with model loading process since it is adding all the previously loaded verex data to the next model-loading
+It didnt take long to find the source of this bug.
+It was the issue with ```ModelDescriptionComponent``` since it is adding all the previously loaded verex data to the next model-loading
 ![vertexcount](https://github.com/asd417/BagelEngine/assets/33945246/79d833c5-6dd5-41d0-a07a-51e882307915)
+
 
