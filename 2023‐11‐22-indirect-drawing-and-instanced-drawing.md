@@ -6,3 +6,7 @@ My next goal is to implement indirect drawing and instanced drawing. This
 To do indirect drawing, I first need to merge all vertices into one vertex buffer and while doing so fill in drawindirectcommand buffer that will be fed into drawindirect command.
 
 One possible way of optimizing this could be by combining all static vertices from single visleaf into one buffer that will be stored and unchanged throughout. Combining all visible vertices every frame could be performance intensive so I imagine this is faster.
+
+I also need to investigate how I'll implement point light rendering with the entity component system. 
+Transparent objects need to be rendered from back to front.
+According to this [answer](https://github.com/skypjack/entt/discussions/832) I can create a PriorityComponent and feed it into view so that I access the data at specific order. 
