@@ -49,4 +49,18 @@ This is how the current implementation looks like.
 
 ![pointlightcomp](https://github.com/asd417/BagelEngine/assets/33945246/723e313e-6cb6-4ce8-ae6f-dbdae87beed5)
 
+Also made small change to the ``TextureComponentBuilder`` to save memory when trying to repeatedly allocate same texture resource.
+
+```
+std::string filenameStr(filePath);
+if (lastBoundTextureName == filenameStr)
+{
+	//Don't bind again. Just use the last bound texturehandle
+	targetComponent->textureHandle = descriptorManager.getLastTextureHandle();
+	lastBoundTextureName = filenameStr;
+	std::cout << filenameStr << " same as the last bound texture. Skipping memory allocation\n";
+	return;
+}
+	lastBoundTextureName = filenameStr;
+```
 
