@@ -64,3 +64,4 @@ if (lastBoundTextureName == filenameStr)
 lastBoundTextureName = filenameStr;
 ```
 It's a simple code that can easily save a lot of resource particularly when binding textures for grass as an example.
+This will be implemented for the model vertex buffer.
