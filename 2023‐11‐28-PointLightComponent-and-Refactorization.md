@@ -35,3 +35,18 @@ for (auto [entity, transformComp, pointLightComp] : view.each())
  //Send push constant and execute draw command
 }
 ```
+
+Also to allow mixing of components, I've decided to separate out the pointlight-related data into ``PointLightComponent``.
+Although this makes sense in ECS structure, the previous structure used x value of scale for radius, which can possibly cause undesired effect later.
+```
+struct PointLightComponent {
+    glm::vec4 color = { 1.0f,1.0f,1.0f,1.0f }; //4th is strength
+    float radius = 1.0f;
+};
+```
+
+This is how the current implementation looks like.
+
+![pointlightcomp](https://github.com/asd417/BagelEngine/assets/33945246/723e313e-6cb6-4ce8-ae6f-dbdae87beed5)
+
+
