@@ -107,3 +107,10 @@ However the issue seems to persist. So I made a new model to test the difference
 
 There is an extra face rendered.
 
+To figure out what is going on I installed renderdoc and went through drawcalls
+![renderdoc1](https://github.com/asd417/BagelEngine/assets/33945246/e5174893-cd69-4165-8985-bf74c09d929d)
+![renderdoc2](https://github.com/asd417/BagelEngine/assets/33945246/1e29a281-fdb6-4568-96cb-1ca5c106e852)
+and it shows that the draw indexed call is properly rendering but there is another drawcall afterwards that draws the additional face.
+
+![renderdoc3](https://github.com/asd417/BagelEngine/assets/33945246/e6f56f7b-574b-4e23-95f6-6944db58c8e9)
+As it turns out I was simply missing an if statement...
