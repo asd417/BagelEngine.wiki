@@ -114,3 +114,5 @@ and it shows that the draw indexed call is properly rendering but there is anoth
 
 ![renderdoc3](https://github.com/asd417/BagelEngine/assets/33945246/e6f56f7b-574b-4e23-95f6-6944db58c8e9)
 As it turns out I was simply missing an else in an if statement...
+
+Because it was trying to draw the same model but only using vertex array with many of its duplicate vertices removed, it was drawing triangles that should not be possible.
