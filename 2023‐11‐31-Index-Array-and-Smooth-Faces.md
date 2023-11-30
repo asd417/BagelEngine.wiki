@@ -107,6 +107,3 @@ However the issue seems to persist. So I made a new model to test the difference
 
 There is an extra face rendered.
 
-It took me a while to find the problem until I realized that the size of vertex array is 8 when the size of the indexed vertex array should only be 6.
-![extraface1](https://github.com/asd417/BagelEngine/assets/33945246/6dca4f5e-395c-44ad-bf45-4d544252cb06)
-![extraface2](https://github.com/asd417/BagelEngine/assets/33945246/a58f75c3-353a-4b85-8678-68770ce85a0b)
