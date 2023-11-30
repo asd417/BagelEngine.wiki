@@ -116,3 +116,5 @@ and it shows that the draw indexed call is properly rendering but there is anoth
 As it turns out I was simply missing an else in an if statement...
 
 Because it was trying to draw the same model but only using vertex array with many of its duplicate vertices removed, it was drawing triangles that should not be possible.
+
+After fixing that I heard that indirect drawing is slow and only good for modifying draw data on gpu such as culling. I'll have to look into it.
