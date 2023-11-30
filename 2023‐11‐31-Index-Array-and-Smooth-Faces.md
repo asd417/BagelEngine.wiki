@@ -52,5 +52,48 @@ It looks fine...
 
 ![wrongindexbuffer4](https://github.com/asd417/BagelEngine/assets/33945246/483d2383-4207-4cea-ac72-4a1c05fef253)
 
-But the inside is full of needless faces. 
+But the inside is full of needless faces. This implies that there is a problem with how duplicate vertices are detected.
+
+In order to make ``std::map`` using ``BGLModel::Vertex`` I had to implement some operators.
+
+```
+struct Vertex {
+	glm::vec3 position;
+	glm::vec3 color;
+	glm::vec3 normal;
+	glm::vec2 uv;
+	uint32_t texture_index;
+
+	static std::vector<VkVertexInputBindingDescription> getBindingDescriptions();
+	static std::vector<VkVertexInputAttributeDescription> getAttributeDescriptions();
+
+	bool Vertex::operator=(const Vertex& other) const {
+		return std::tie(
+			position.x,position.y,position.z, 
+			color.x,color.y,color.z,
+			normal.x,normal.y,normal.z) 
+			== std::tie(other.position.x, other.position.y, other.position.z,
+				other.color.x, other.color.y, other.color.z,
+				other.normal.x, other.normal.y, other.normal.z);
+	}
+	bool Vertex::operator<(const Vertex& other) const {
+		return std::tie(
+			position.x, position.y, position.z,
+			color.x, color.y, color.z,
+			normal.x, normal.y, normal.z)
+			< std::tie(other.position.x, other.position.y, other.position.z,
+				other.color.x, other.color.y, other.color.z,
+				other.normal.x, other.normal.y, other.normal.z);
+	}
+	bool Vertex::operator>(const Vertex& other) const {
+		return std::tie(
+			position.x, position.y, position.z,
+			color.x, color.y, color.z,
+			normal.x, normal.y, normal.z)
+			> std::tie(other.position.x, other.position.y, other.position.z,
+				other.color.x, other.color.y, other.color.z,
+				other.normal.x, other.normal.y, other.normal.z);
+	}
+};
+```
 
