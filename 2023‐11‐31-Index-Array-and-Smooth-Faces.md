@@ -1,0 +1,56 @@
+Before tackling indirect rendering or trying any other optimization, I decided that it would be best to implement index array loading first. The system to render indexed model is there but the ``ModelDescriptionComponentBuilder::loadModel()`` was not actually filling in the ``indices`` vector. So I wrote a quick implementation using ``std::map``
+
+```
+std::map<BGLModel::Vertex, int> vertexMap{};
+int vertInt = 0;
+for (const auto& shape : shapes) {
+  for (const auto& index : shape.mesh.indices) {
+    BGLModel::Vertex vertex{};
+    if (index.vertex_index >= 0) {
+			vertex.position = { attrib.vertices[3 * index.vertex_index + 0] , attrib.vertices[3 * index.vertex_index + 1] , attrib.vertices[3 * index.vertex_index + 2] };
+		}
+		vertex.color = { attrib.colors[3 * index.vertex_index] , attrib.colors[3 * index.vertex_index + 1] , attrib.colors[3 * index.vertex_index + 2] };
+
+    if (index.normal_index >= 0) {
+			vertex.normal = { attrib.normals[3 * index.normal_index + 0] , attrib.normals[3 * index.normal_index + 1] , attrib.normals[3 * index.normal_index + 2] };
+		}
+    if (index.texcoord_index >= 0) {
+			vertex.uv = { attrib.texcoords[2 * index.texcoord_index + 0] , 1 - attrib.texcoords[2 * index.texcoord_index + 1] };
+		}
+    int index;
+    if (auto search = vertexMap.find(vertex); search != vertexMap.end()) {
+      //vertex already exists in map
+      index = search->second;
+    } else {
+      //new vertex
+      vertexMap.emplace(vertex, vertInt);
+      index = vertInt;
+      vertInt++;
+      vertices.push_back(vertex);
+    }
+      //vertices.push_back(vertex);
+      indices.push_back(index);
+  }
+}
+```
+
+It's a small modification to the example code from tinyobjloader library to create vertex map, and retrieve vertex index if it encounters an existing vertex.
+
+This is the result:
+
+![wrongindexbuffer](https://github.com/asd417/BagelEngine/assets/33945246/8335aed2-fd95-4e79-99dc-7ef8a8c8eb29)
+
+It's completely broken! So I decided to test with another model:
+
+![wrongindexbuffer2](https://github.com/asd417/BagelEngine/assets/33945246/b97175e8-7c81-44c0-aa1c-ed8e7d960871)
+
+But this icosphere renders completely fine so the algorithm of using map to create index array must be correct. Then I had an idea that maybe the smoothing of vertices is causing this issue? So I tested with a sphere with vertex smoothing applied.
+
+![wrongindexbuffer3](https://github.com/asd417/BagelEngine/assets/33945246/a5c5d4a2-5f3b-483c-aa7f-026d4274647a)
+
+It looks fine...
+
+![wrongindexbuffer4](https://github.com/asd417/BagelEngine/assets/33945246/483d2383-4207-4cea-ac72-4a1c05fef253)
+
+But the inside is full of needless faces. 
+
