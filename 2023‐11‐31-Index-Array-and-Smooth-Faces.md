@@ -96,4 +96,16 @@ struct Vertex {
 	}
 };
 ```
+I've removed the color comparison from the above code and tested again.
+
+![wrongindexbuffer5](https://github.com/asd417/BagelEngine/assets/33945246/2ffdb37a-dd29-4086-860b-43f85964977f)
+
+However the issue seems to persist. So I made a new model to test the difference of using smooth faces and flat faces. But I noticed something else.
+![extraface0](https://github.com/asd417/BagelEngine/assets/33945246/46b956c4-c0ad-43db-97c9-939e86746a53)
+
+![extraface](https://github.com/asd417/BagelEngine/assets/33945246/44a21fe5-fbc5-4991-92a1-8a04f28e505d)
+
+There is an extra face rendered. Comparing the index array printed with the vertex id shown in blender:
+![extraface1](https://github.com/asd417/BagelEngine/assets/33945246/6dca4f5e-395c-44ad-bf45-4d544252cb06)
+![extraface2](https://github.com/asd417/BagelEngine/assets/33945246/a58f75c3-353a-4b85-8678-68770ce85a0b)
 
