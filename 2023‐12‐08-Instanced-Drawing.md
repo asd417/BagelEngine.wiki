@@ -40,3 +40,7 @@ This is 10001 instances of an axis model to demonstrate.
 
 ![instanced2](https://github.com/asd417/BagelEngine/assets/33945246/ba391217-e828-4091-afbb-3177de1e91d5)
 
+After fixing the code to only bind PushConstant once per drawcall and reducing its size to only include texturehandle, we see 500% performance boost
+
+![instanced3](https://github.com/asd417/BagelEngine/assets/33945246/80457cc7-34a1-4caa-9979-1d7827b81632)
+
