@@ -17,7 +17,7 @@ These are the physics components
 		std::array<float, COLLIDER_PER_ENT> radius;
 	};
 
-	struct PlaneCollider {
+	struct PlaneColliderComponent {
 		std::array<glm::vec3, COLLIDER_PER_ENT> normal;
 		std::array<float, COLLIDER_PER_ENT> distance;
 	};
