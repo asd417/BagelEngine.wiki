@@ -10,9 +10,9 @@ struct RoughnessMetalTextureComponent : TextureComponent {};
 Every rendered model has ``ModelDescriptionComponent`` for me this indicates that the component has to know which texture components will be used for the rendering. ``ModelDescriptionComponent.textureMapFlag`` hold a composition of these bit flags
 ```
 enum TextureCompositeFlag {
-	DIFFUSE =	0b0000'0001,
-	EMISSION =	0b0000'0010,
-	NORMAL =	0b0000'0100,
+	DIFFUSE =   0b0000'0001,
+	EMISSION =  0b0000'0010,
+	NORMAL =    0b0000'0100,
 	ROUGHMETAL= 0b0000'1000
 };
 ```
