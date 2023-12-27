@@ -19,8 +19,8 @@ enum TextureCompositeFlag {
 The ``ModelRenderSystem`` reads this flag and reads the appropriate components.
 
 ```
-if (modelDescComp.textureMapFlag & ModelDescriptionComponent::TextureCompositeFlag::DIFFUSE)	push.diffuseTextureHandle =		frameInfo.registry.get<DiffuseTextureComponent>(entity).textureHandle;
+if (modelDescComp.textureMapFlag & ModelDescriptionComponent::TextureCompositeFlag::DIFFUSE)	push.diffuseTextureHandle =	frameInfo.registry.get<DiffuseTextureComponent>(entity).textureHandle;
 if (modelDescComp.textureMapFlag & ModelDescriptionComponent::TextureCompositeFlag::EMISSION)	push.emissionTextureHandle =	frameInfo.registry.get<EmissionTextureComponent>(entity).textureHandle;
-if (modelDescComp.textureMapFlag & ModelDescriptionComponent::TextureCompositeFlag::NORMAL)	push.normalTextureHandle =		frameInfo.registry.get<NormalTextureComponent>(entity).textureHandle;
+if (modelDescComp.textureMapFlag & ModelDescriptionComponent::TextureCompositeFlag::NORMAL)	push.normalTextureHandle =	frameInfo.registry.get<NormalTextureComponent>(entity).textureHandle;
 if (modelDescComp.textureMapFlag & ModelDescriptionComponent::TextureCompositeFlag::ROUGHMETAL)	push.roughmetalTextureHandle =	frameInfo.registry.get<RoughnessMetalTextureComponent>(entity).textureHandle;
 ```
