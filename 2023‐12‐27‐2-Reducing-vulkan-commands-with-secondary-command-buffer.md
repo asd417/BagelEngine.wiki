@@ -8,3 +8,7 @@ After some research I realized that I can use secondary command buffers to recor
 
 Vulkan lets me record commands to secondary command buffer and "execute that as part of the primary command buffer" using ``vkCmdExecuteCommands(3)`` 
 For this, I can have a imgui commands recorded to the primary command buffer and if there is are changes detected by the ``BGLDevice::getRecordCMD()``(which is a simple function that returns true if there are any changes in any of the ``TransformComponent`` or ``TransformArrayComponent``) I can recording another command buffer, and run ``vkCmdExecuteCommands(3)`` to draw 3d scene.
+
+To give the taste of how it feels like to not re-record command buffer every frame:
+![notrecording](https://github.com/asd417/BagelEngine/assets/33945246/d3d49a85-61ef-45bf-a0c0-4b3ae7145cb7)
+I'm getting a minimum of 8000 fps with max fps nearing 12500. Between 400~600% speed increase compared to re-recording command buffer every frame
