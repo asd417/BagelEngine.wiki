@@ -1,3 +1,0 @@
-After another set of asking around and reading documentation I realized that I was completely wrong: The command buffer doesnt get invalidated by push constants or other stuff and it only invalidates when calling ``vkResetCommandBuffer``, ``vkResetCommandPool``, and ``vkQueueSubmit`` if ``VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT`` is set.
-
-So a better way to reduce the number of recordings is to pre-record the commands while loading.

@@ -1,0 +1,3 @@
+After another set of asking around and reading documentation I realized that while I wasn't wrong with any sort of drawcall or pushconstant is required to be done during the recording stage therefore if the scene changes in some way the command buffer needs to be re-recorded to apply the change, recording a secondary command buffer can be expensive depending on the vendor of the graphics card since they require command buffers to be in a single contiguous buffer. This means ``vkCmdExecuteCommands`` basically acts like a memcpy and can affect hit performance.
+
+So the best practice would be to just have a single primary command buffer that's recording imgui every frame and simply choose not to record the 3d scene commands if there are no changes.
