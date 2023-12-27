@@ -24,4 +24,4 @@ if (modelDescComp.textureMapFlag & ModelDescriptionComponent::TextureCompositeFl
 if (modelDescComp.textureMapFlag & ModelDescriptionComponent::TextureCompositeFlag::NORMAL)	push.normalTextureHandle =	frameInfo.registry.get<NormalTextureComponent>(entity).textureHandle;
 if (modelDescComp.textureMapFlag & ModelDescriptionComponent::TextureCompositeFlag::ROUGHMETAL)	push.roughmetalTextureHandle =	frameInfo.registry.get<RoughnessMetalTextureComponent>(entity).textureHandle;
 ```
-The roughmetaltexture stores data on both the roughness and the metallic values in its R and G value respectively.
+The roughmetaltexture stores data on both the roughness and the metallic values in its R and G value respectively. Although this system requires updating the flag whenever a new texture component is added to entity, I think this structure allows for good scability when the type of texture required increases in the future.
