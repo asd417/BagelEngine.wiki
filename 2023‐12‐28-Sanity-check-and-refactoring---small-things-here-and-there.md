@@ -1,0 +1,4 @@
+Is it really necessary to reduce the number of command buffer recordings? The performance gain at the moment is high because the blocking factor is the cpu but when the scene becomes large enough, the blocking factor will be the gpu so reducing cpu time isn't as important. Game logic will run on separate thread too and most importantly, there wont be a lot of cases where nothing on the screen changes. I'm not making a wallpaper engine so something is bound to change.
+
+There are some relatively small things I've been wanting to implement. First is a ``TransformHierachyComponent`` which applies parent-child relation between different transform components so that the child components follow its parent component. For this, ``TransformComponent`` now has to have local tranform data. Also, applying transform of a child component has to happen after applying physics and hierachy transform to the parent component.
+
