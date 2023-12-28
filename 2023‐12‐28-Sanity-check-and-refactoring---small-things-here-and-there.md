@@ -7,4 +7,25 @@ To calculate this efficiently, a ``TransformHierachyComponent`` holds a ``depths
 This is the hierachy system implemented.
 ![hierachytest](https://github.com/asd417/BagelEngine/assets/33945246/dfda46f5-7191-4779-bc41-78ad0f99e0ea)
 
+```
+void HierachySystem::ApplyHiarchialChange()
+{
+  registry.sort<TransformHierachyComponent>(
+    [&](const TransformHierachyComponent& lhs, const TransformHierachyComponent& rhs) {
+    // Sort to put the components with lower depths value at the front
+    return lhs.depth < rhs.depth;
+    });
+  auto view = registry.view<TransformHierachyComponent, TransformComponent>();
+  view.use<TransformHierachyComponent>();
+  for (auto [entity, hierachyComp, transComp] : view.each()) {
+    if (!hierachyComp.hasParent) continue;
+    auto& ptc = registry.get<TransformComponent>(hierachyComp.parent);
+    glm::vec3 loc = ptc.getTranslation() + ptc.getLocalTranslation();
+    glm::vec3 rot = ptc.getRotation() + ptc.getLocalRotation();
+    transComp.setTranslation(ptc.mat4() * glm::vec4(transComp.getLocalTranslation(),1.0f));
+    transComp.setRotation(rot);
+  }
+}
+```
+
 It does not work with Jolt physics yet but the plan is to add kinematic interface to allow parented object to have physics collision
