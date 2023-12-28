@@ -30,4 +30,4 @@ void HierachySystem::ApplyHiarchialChange()
 
 It does not work with Jolt physics yet but the plan is to add kinematic interface to allow parented object to have physics collision.
 
-Depending on whether I want to make boned animation system to be on cpu side or gpu side, similar structure can be used for bone animation. 
+A similar structure can be used for bone animation although in that case, all bone informations of a single mesh will be stored in a single component. The applying of transformation throughout the bone tree will work the similar way.
