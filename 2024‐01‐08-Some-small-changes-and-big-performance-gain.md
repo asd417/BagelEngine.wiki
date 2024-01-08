@@ -4,9 +4,11 @@ As a result this brought about 170 to 200% performance gain compared to using ju
 
 Using ``vkQueueWaitIdle`` instead of ``vkDeviceWaitIdle`` turned out to be slower. 
 ![device_wait_idle](https://github.com/asd417/BagelEngine/assets/33945246/a399e431-dfa8-4da1-a9b2-2e94da345f8d)
+
 This is with ``vkDeviceWaitIdle``
 
 ![device_wait_idle2](https://github.com/asd417/BagelEngine/assets/33945246/e9e32cd0-dc67-4beb-8ff7-2a638f5a4fe0)
+
 This is with ``vkQueueWaitIdle``, showing that it is 50% performance decrease.
 
 My guess is that although ``vkDeviceWaitIdle`` is a heavier operation by design, it is faster when the queue is so small and simple like my current engine. I plan on keeping this changable by #define inside ``bagel_engine_swap_chain.hpp`` so that when the engine becomes larger I use the proper syncronization.
